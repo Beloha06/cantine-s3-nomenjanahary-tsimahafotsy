@@ -5,7 +5,7 @@
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
 | Étudiant A | Nomenjanahary Kiady Eddy | ETU004936 | Beloha06 |
-| Étudiant B | Tsimahafotsy Dera Andriantsiresy | ETU004770 | (à compléter par B) |
+| Étudiant B | Tsimahafotsy Dera Andriantsiresy | ETU004770 | redhajunior260 |
 
 Adresse du dépôt public : https://github.com/Beloha06/cantine-s3-nomenjanahary-tsimahafotsy
 
