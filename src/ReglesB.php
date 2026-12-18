@@ -12,6 +12,46 @@ use PDO;
  */
 final class ReglesB
 {
+    /**
+     * Tâche T5 (étudiant B) : montant R5, R6 et R7.
+     */
+    public static function calculerMontant(array $d, PDO $pdo, string $dateJour): int
+    {
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => (string) $d['menu']]);
+        $prixCouverts = (int) $stmt->fetchColumn();
+
+        $dateDuJour = self::dateReelle($dateJour);
+        $dateDebut = self::dateReelle((string) ($d['date_debut'] ?? ''));
+        $dateFin = self::dateReelle((string) ($d['date_fin'] ?? ''));
+
+        if ($dateDuJour === null || $dateDebut === null || $dateFin === null) {
+            return 0;
+        }
+
+        $jours = (int) $dateDebut->diff($dateFin)->format('%a') + 1;
+        $repas = (int) $d['couverts'] * $jours;
+        $montant = $repas * $prixCouverts;
+
+        $ecart = (int) $dateDuJour->diff($dateDebut)->format('%r%a');
+        if ($ecart >= 2 && $ecart <= 4) {
+            $majoration = intdiv($montant * 10, 100);
+            $montant += $majoration;
+        }
+
+        if ($repas >= 100) {
+            $remise = intdiv($montant * 10, 100);
+            $montant -= $remise;
+        }
+
+        $reste = $montant % 100;
+        if ($reste !== 0) {
+            $montant += 100 - $reste;
+        }
+
+        return $montant;
+    }
+
     public static function verifier(array $d, PDO $pdo, string $dateJour): ?string
     {
         $erreur = self::r3($d, $dateJour);
