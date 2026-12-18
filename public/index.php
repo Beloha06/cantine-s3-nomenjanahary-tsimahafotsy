@@ -86,6 +86,37 @@ Flight::route('POST /reserver', function () {
     ]);
 });
 
+// Annulation d'une réservation (T6) : les boutons « Annuler » appellent cette route.
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    $erreur = ReglesA::annuler($id, $dateJour, $pdo);
+
+    if ($erreur !== null) {
+        $message = $erreur;
+        $type = 'erreur';
+    } else {
+        $stmt = $pdo->prepare('SELECT remboursement FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $remboursement = (int) $stmt->fetchColumn();
+
+        $message = 'Annulation de la réservation n° ' . $id . ' acceptée : remboursement de '
+            . number_format($remboursement, 0, '', ' ') . ' Ar.';
+        $type = 'succes';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $dateJour !== '' ? $dateJour : '2026-03-02',
+    ]);
+});
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
