@@ -17,7 +17,7 @@
 | 2026-12-18 | NOTES : identités, décisions d'organisation, réponses aux 6 questions | 6959217 | — | Relu par B, identifiant GitHub de B ajouté (ca3f715) |
 | 2026-12-18 | T4 : jeux d'essai du niveau 1 sur le code de B (R3, R4) | 0a74d97 | N1-15 à N1-24 : 10/10 OK, aucune correction demandée | Étiquette `niveau-1` posée sur ce commit |
 | 2026-12-18 | T7 : jeux d'essai du niveau 2 sur le code de B (montants R5-R7) | 01a7c8e | N2-01 à N2-09 : 9/9 OK (60 000 → 467 800 Ar) | Vérifié ensemble : 34/34 cas au total |
-| 2026-12-18 | T8 : journaux, étiquettes `niveau-1` et `niveau-2`, vérification du dépôt | à compléter après le commit | Les 34 cas relus une dernière fois | Dépôt vérifié en ligne avec B : tags et `journal/` visibles |
+| 2026-12-18 | T8 : journaux, étiquettes `niveau-1` et `niveau-2`, vérification du dépôt | ccfeeff | Les 34 cas relus une dernière fois | Dépôt vérifié en ligne avec B : tags et `journal/` visibles |
 
 ## Difficultés rencontrées
 
