@@ -110,6 +110,7 @@ de l'horloge du serveur (`date()` interdit) : la date du jour vient du champ
 | Date | Tâche relue | Qui | Résultat |
 |---|---|---|---|
 | 2026-12-18 | T3 de B : R3 et R4 (`src/ReglesB.php`) | A | Code lu ligne à ligne puis testé : **N1-15 → N1-24 = 10/10 OK**, aucune correction demandée. Vérifié : R3 compare l'écart à 2 jours (`< 2` refuse), R4 ne somme que les lignes `statut = 'confirmee'` et avance d'un jour en jour sur toute la période. |
+| 2026-12-18 | T5 de B : R5, R6, R7 (`ReglesB::calculerMontant`) | A | Code lu puis testé : **N2-01 → N2-09 = 9/9 OK**, aucun montant faux. Vérifié : l'ordre est bien base → majoration (écart de 2 à 4 jours) → remise (`repas >= 100`) → arrondi avec `montant % 100`, et tout est en `intdiv` (aucune division à virgule). |
 
 ---
 
