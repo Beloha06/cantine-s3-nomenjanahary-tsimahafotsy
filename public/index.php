@@ -53,11 +53,13 @@ Flight::route('POST /reserver', function () {
         $type = 'erreur';
     } else {
         try {
+            $montant = \App\ReglesB::calculerMontant($donnees, $pdo, $dateJour);
+
             $stmt = $pdo->prepare(
                 'INSERT INTO reservations
                     (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
                  VALUES
-                    (:client, :menu, :couverts, :date_debut, :date_fin, 0, \'confirmee\', :date_reservation)'
+                    (:client, :menu, :couverts, :date_debut, :date_fin, :montant, \'confirmee\', :date_reservation)'
             );
             $stmt->execute([
                 'client' => trim($saisie['client']),
@@ -65,10 +67,12 @@ Flight::route('POST /reserver', function () {
                 'couverts' => $saisie['couverts'],
                 'date_debut' => $saisie['date_debut'],
                 'date_fin' => $saisie['date_fin'],
+                'montant' => $montant,
                 'date_reservation' => $dateJour,
             ]);
 
-            $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée (montant 0 pour l\'instant).';
+            $message = 'Réservation n° ' . $pdo->lastInsertId()
+                . ' enregistrée : montant de ' . number_format($montant, 0, '', ' ') . ' Ar.';
             $type = 'succes';
         } catch (PDOException) {
             $message = 'La réservation n\'a pas pu être enregistrée (données refusées par la base).';
