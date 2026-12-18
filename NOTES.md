@@ -86,8 +86,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 |---|---|---|
 | `public/index.php` | T1, T6 | routes `POST /reserver` et `POST /annuler/@id` (A) |
 | `src/ReglesA.php` | T2, T6 | R1, R2 (A) et R8 (A) |
-| `src/ReglesB.php` | T3 | R3 et R4 (B) |
-| `src/Montant.php` | T5 | R5, R6, R7 (B) |
+| `src/ReglesB.php` | T3, T5 | R3, R4 et calcul du montant R5-R7 (B) |
 
 **Interface convenue avec le binôme** (elle est déjà appelée dans `public/index.php`) :
 

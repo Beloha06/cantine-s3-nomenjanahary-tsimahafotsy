@@ -6,7 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\ReglesA;
-use PDOException;
+use App\ReglesB;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -42,10 +42,9 @@ Flight::route('POST /reserver', function () {
     // Ordre imposé : R1, R2, R3, R4 — le premier refus s'affiche seul.
     $erreur = ReglesA::verifier($donnees, $pdo);
 
-    // T3 : R3 et R4 — la classe ReglesB du binôme est branchée automatiquement
-    // dès que son fichier src/ReglesB.php est poussé (à retirer/valider en T4).
-    if ($erreur === null && class_exists(\App\ReglesB::class)) {
-        $erreur = \App\ReglesB::verifier($donnees, $pdo, $dateJour);
+    // T3 : R3 et R4 (code du binôme B) — toujours après R1 et R2.
+    if ($erreur === null) {
+        $erreur = ReglesB::verifier($donnees, $pdo, $dateJour);
     }
 
     if ($erreur !== null) {
@@ -74,7 +73,7 @@ Flight::route('POST /reserver', function () {
             $message = 'Réservation n° ' . $pdo->lastInsertId()
                 . ' enregistrée : montant de ' . number_format($montant, 0, '', ' ') . ' Ar.';
             $type = 'succes';
-        } catch (PDOException) {
+        } catch (\PDOException) {
             $message = 'La réservation n\'a pas pu être enregistrée (données refusées par la base).';
             $type = 'erreur';
         }
