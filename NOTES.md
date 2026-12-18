@@ -105,6 +105,14 @@ de l'horloge du serveur (`date()` interdit) : la date du jour vient du champ
 
 ---
 
+## Relecture croisée
+
+| Date | Tâche relue | Qui | Résultat |
+|---|---|---|---|
+| 2026-12-18 | T3 de B : R3 et R4 (`src/ReglesB.php`) | A | Code lu ligne à ligne puis testé : **N1-15 → N1-24 = 10/10 OK**, aucune correction demandée. Vérifié : R3 compare l'écart à 2 jours (`< 2` refuse), R4 ne somme que les lignes `statut = 'confirmee'` et avance d'un jour en jour sur toute la période. |
+
+---
+
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
