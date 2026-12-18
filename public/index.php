@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\ReglesA;
 use PDOException;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -39,9 +40,13 @@ Flight::route('POST /reserver', function () {
     $dateJour = (string) ($donnees['date_jour'] ?? '');
 
     // Ordre imposé : R1, R2, R3, R4 — le premier refus s'affiche seul.
-    $erreur = null;
-    // T2 : R1 et R2 (src/ReglesA.php)
-    // T3 : R3 et R4 (src/ReglesB.php — binôme B)
+    $erreur = ReglesA::verifier($donnees, $pdo);
+
+    // T3 : R3 et R4 — la classe ReglesB du binôme est branchée automatiquement
+    // dès que son fichier src/ReglesB.php est poussé (à retirer/valider en T4).
+    if ($erreur === null && class_exists(\App\ReglesB::class)) {
+        $erreur = \App\ReglesB::verifier($donnees, $pdo, $dateJour);
+    }
 
     if ($erreur !== null) {
         $message = $erreur;
